@@ -75,7 +75,9 @@ STP blocks the second link for every VLAN. This lab changes STP's decision **per
            └──────────┘          └──────────┘
 ```
 
-> 📸 `![Topology](images/topology.png)` (the labeled topology shows F0/23 and F0/24 on both switches, with the configuration beside each switch)
+![Topology](images/topology.png)
+
+(the labeled topology shows F0/23 and F0/24 on both switches, with the configuration beside each switch)
 
 | Device | Model | Bridge MAC | Role |
 |--------|-------|------------|------|
@@ -173,7 +175,9 @@ MD5 digest : 0xD8 0xA8 0x4B 0xBC ...          MD5 digest : 0xD8 0xA8 0x4B 0xBC .
 - ✅ VLANs 10 (HR) and 20 (sales) were created only on S-1 and reached S-2 through VTP.
 - ℹ️ Both switches are in **Server** mode, which is fine for a lab. In production, switches are usually set to **client** or **transparent** mode to avoid an accidental overwrite of the VLAN database by a higher revision number.
 
-> 📸 `![Stage 0a](images/00-s1-vtp-status.png)` `![Stage 0b](images/00-s2-vtp-status.png)`
+![Stage 0a](images/00-s1-vtp-status.png)
+
+![Stage 0b](images/00-s2-vtp-status.png)
 
 ---
 
@@ -213,7 +217,9 @@ Fa0/24      none                              <-- ⚠️ blocked for every VLAN
 | VLANs 1, 10, 20 are active | VTP and VLAN creation worked |
 | S-2 Fa0/24 forwards **none** | STP blocks that link for **all** VLANs, so one 100 Mbps link sits idle |
 
-> 📸 `![Stage 1a](images/01-s1-trunk.png)` `![Stage 1b](images/02-s2-trunk-before.png)`
+![Stage 1a](images/01-s1-trunk.png)
+
+![Stage 1b](images/02-s2-trunk-before.png)
 
 ---
 
@@ -260,7 +266,9 @@ Fa0/11           Desg FWD 19        128.11   P2p
 - 🟢 Every port on the root is **Designated / Forwarding**.
 - 🧩 The extra number in the priority is the **extended system ID** (the VLAN ID). PVST+ runs **one STP instance per VLAN**.
 
-> 📸 `![Stage 2a](images/03-s1-vlan1-10.png)` `![Stage 2b](images/04-s1-vlan20.png)`
+![Stage 2a](images/03-s1-vlan1-10.png)
+
+![Stage 2b](images/04-s1-vlan20.png)
 
 ---
 
@@ -306,7 +314,9 @@ Fa0/23           Root FWD 19        128.23   P2p       <-- ✅ VLAN 20 uses this
 - Both links cost 19, so the tie is broken by the **sender port ID**. The root's Fa0/23 (`128.23`) is lower than Fa0/24 (`128.24`), so Fa0/23 wins in every VLAN.
 - Result: **no load sharing**. One trunk carries everything, the other is a pure backup.
 
-> 📸 `![Stage 3a](images/05-s2-vlan1-10-before.png)` `![Stage 3b](images/06-s2-vlan20-before.png)`
+![Stage 3a](images/05-s2-vlan1-10-before.png)
+
+![Stage 3b](images/06-s2-vlan20-before.png)
 
 ---
 
@@ -338,7 +348,7 @@ Building configuration...
 - Cost is set on **S-2** (the non-root switch), on the port that **receives** the root's BPDUs. A cost on the root would not change what S-2 calculates.
 - `do wr` saves the change.
 
-> 📸 `![Stage 4](images/07-config-vlan20-cost.png)`
+![Stage 4](images/07-config-vlan20-cost.png)
 
 ---
 
@@ -379,7 +389,9 @@ Fa0/23           Altn BLK 19        128.23   P2p          <-- 🔴 NEW blocked p
 | 10 | Fa0/23 | Fa0/23 | ❌ |
 | **20** | Fa0/23 | **Fa0/24** | ✅ |
 
-> 📸 `![Stage 5a](images/08-s2-vlan1-10-after.png)` `![Stage 5b](images/09-s2-vlan20-after.png)`
+![Stage 5a](images/08-s2-vlan1-10-after.png)
+
+![Stage 5b](images/09-s2-vlan20-after.png)
 
 ---
 
@@ -401,7 +413,7 @@ Fa0/24      20                                <-- ✅ VLAN 20
 
 ✅ **Both links are now active, each for different VLANs.** That is load sharing without breaking STP's loop protection.
 
-> 📸 `![Stage 6](images/10-s2-trunk-after.png)`
+![Stage 6](images/10-s2-trunk-after.png)
 
 ---
 
@@ -483,6 +495,14 @@ write memory
 - [ ] **Port priority** as an alternative to cost
 - [ ] **EtherChannel** to bundle both links
 - [ ] **Rapid PVST+** for faster failover
+
+---
+
+## 📸 Screenshots
+
+**Topology without port labels**
+
+![Topology without port labels](images/topology-without-port-labels.png)
 
 ---
 
